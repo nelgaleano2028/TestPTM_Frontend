@@ -1,70 +1,209 @@
-# Getting Started with Create React App
+# Proyecto PTM - Gestión de Productos
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web desarrollada con React para la gestión de productos. Este proyecto fue creado con [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+## 📋 Requisitos Previos
 
-In the project directory, you can run:
+Antes de comenzar, asegúrate de tener instalado en tu sistema:
+
+- **Node.js** (versión 14 o superior)
+- **npm** (viene incluido con Node.js) o **yarn**
+- Un backend API ejecutándose en `http://localhost:8080/api/v1/producto`
+
+### Verificar la instalación
+
+Puedes verificar que tienes Node.js y npm instalados ejecutando en tu terminal:
+
+```bash
+node --version
+npm --version
+```
+
+## 🚀 Configuración e Instalación
+
+### 1. Clonar o descargar el proyecto
+
+Si tienes el proyecto en un repositorio Git:
+
+```bash
+git clone <url-del-repositorio>
+cd proyecto
+```
+
+### 2. Instalar dependencias
+
+Instala todas las dependencias necesarias del proyecto:
+
+```bash
+npm install
+```
+
+Este comando instalará todas las dependencias listadas en `package.json`, incluyendo:
+- React y React DOM
+- React Router DOM
+- Axios (para peticiones HTTP)
+- React Scripts
+- Y otras dependencias de desarrollo
+
+### 3. Configurar el Backend API
+
+**Importante:** Este proyecto requiere que un backend API esté ejecutándose en:
+
+```
+http://localhost:8080/api/v1/producto
+```
+
+Asegúrate de que:
+- El servidor backend esté corriendo antes de iniciar la aplicación frontend
+- El backend responda en el puerto 8080
+- El endpoint base sea `/api/v1/producto`
+
+Si necesitas cambiar la URL del API, edita el archivo:
+```
+src/services/listaProductoServices.js
+```
+
+Y modifica la constante `CLIENTE_BASE_REST_API_URL` con la URL de tu backend.
+
+## ▶️ Ejecutar el Proyecto
+
+### Modo Desarrollo
+
+Para ejecutar la aplicación en modo desarrollo:
+
+```bash
+npm start
+```
+
+La aplicación se abrirá automáticamente en tu navegador en [http://localhost:3000](http://localhost:3000).
+
+**Características del modo desarrollo:**
+- La página se recarga automáticamente cuando realizas cambios en el código
+- Los errores de linting se muestran en la consola
+- Hot reload activado para una experiencia de desarrollo fluida
+
+### Compilar para Producción
+
+Para crear una versión optimizada para producción:
+
+```bash
+npm run build
+```
+
+Este comando:
+- Crea una carpeta `build` con los archivos optimizados
+- Minifica el código JavaScript y CSS
+- Optimiza las imágenes y recursos estáticos
+- Genera nombres de archivos con hash para mejor caché
+
+Los archivos en la carpeta `build` están listos para ser desplegados en cualquier servidor web estático.
+
+### Ejecutar Tests
+
+Para ejecutar la suite de tests:
+
+```bash
+npm test
+```
+
+Esto iniciará el test runner en modo interactivo. Los tests se re-ejecutarán automáticamente cuando detecten cambios en los archivos.
+
+## 📁 Estructura del Proyecto
+
+```
+proyecto/
+├── public/                 # Archivos públicos estáticos
+│   ├── index.html         # HTML principal
+│   └── ...
+├── src/                   # Código fuente de la aplicación
+│   ├── componentes/       # Componentes React
+│   │   ├── headerComponent.js
+│   │   ├── listaProductos.js
+│   │   └── adicionarProductoComponent.js
+│   ├── services/          # Servicios para comunicación con API
+│   │   └── listaProductoServices.js
+│   ├── App.js             # Componente principal
+│   ├── App.css            # Estilos del componente App
+│   ├── index.js           # Punto de entrada de la aplicación
+│   └── ...
+├── package.json           # Dependencias y scripts del proyecto
+└── README.md             # Este archivo
+```
+
+## 🛠️ Scripts Disponibles
+
+En el directorio del proyecto, puedes ejecutar:
 
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Ejecuta la aplicación en modo desarrollo.
 
 ### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Inicia el test runner en modo interactivo.
 
 ### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Construye la aplicación para producción en la carpeta `build`.
 
 ### `npm run eject`
+**⚠️ Advertencia: Esta es una operación irreversible**
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Ejecta la configuración de Create React App. Una vez ejecutado, no podrás volver atrás. Esto copia todos los archivos de configuración (webpack, Babel, ESLint, etc.) directamente en tu proyecto.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🔧 Solución de Problemas
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### El puerto 3000 está en uso
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Si el puerto 3000 ya está siendo utilizado, React te preguntará si deseas usar otro puerto. También puedes especificar un puerto diferente:
 
-## Learn More
+```bash
+# Windows (PowerShell)
+$env:PORT=3001; npm start
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Linux/Mac
+PORT=3001 npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Error de conexión con el backend
 
-### Code Splitting
+Si ves errores de conexión:
+1. Verifica que el backend esté ejecutándose en `http://localhost:8080`
+2. Comprueba que el endpoint `/api/v1/producto` esté disponible
+3. Revisa la consola del navegador para ver los errores específicos
+4. Asegúrate de que no haya problemas de CORS en el backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Problemas con las dependencias
 
-### Analyzing the Bundle Size
+Si tienes problemas al instalar las dependencias:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+# Limpiar caché de npm
+npm cache clean --force
 
-### Making a Progressive Web App
+# Eliminar node_modules y reinstalar
+rm -rf node_modules package-lock.json
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📚 Tecnologías Utilizadas
 
-### Advanced Configuration
+- **React 19.2.3** - Biblioteca de JavaScript para construir interfaces de usuario
+- **React Router DOM 7.10.1** - Enrutamiento para aplicaciones React
+- **Axios 0.27.2** - Cliente HTTP para realizar peticiones al API
+- **React Scripts 5.0.1** - Scripts y configuración de Create React App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📝 Notas Adicionales
 
-### Deployment
+- Este proyecto utiliza React en modo estricto para detectar problemas potenciales
+- Los estilos CSS están organizados por componente
+- La aplicación utiliza React Router para la navegación entre páginas
+- El proyecto está configurado con ESLint para mantener la calidad del código
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🔗 Enlaces Útiles
 
-### `npm run build` fails to minify
+- [Documentación de React](https://reactjs.org/)
+- [Documentación de Create React App](https://facebook.github.io/create-react-app/docs/getting-started)
+- [Documentación de React Router](https://reactrouter.com/)
+- [Documentación de Axios](https://axios-http.com/)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 📄 Licencia
+
+Este proyecto es privado.
